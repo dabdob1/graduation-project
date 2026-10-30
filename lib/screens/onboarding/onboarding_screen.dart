@@ -22,12 +22,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     setState(() => _pageIndex = pageIndex);
   }
 
-  // Finalizes the onboarding flow by showing a confirmation message to the user.
+  // Completes onboarding and opens the Login screen.
   void _finishOnboarding() {
-    // The main app home screen will be linked here when it is designed.
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Welcome to CareLoop!')));
+    Navigator.of(context).pushReplacementNamed<void, void>('/login');
   }
 
   @override
