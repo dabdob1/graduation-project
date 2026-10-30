@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'models/signup_details.dart';
 import 'screens/auth/login_screen.dart';
+import 'screens/auth/forgot_password_screen.dart';
 import 'screens/auth/signup1_screen.dart';
+import 'screens/auth/signup2_screen.dart';
 import 'screens/splash/splash_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -18,7 +21,11 @@ class CareLoopApp extends StatelessWidget {
       home: const SplashScreen(),
       routes: {
         '/login': (context) => const LoginScreen(),
+        '/forgot-password': (context) => const ForgotPasswordScreen(),
         '/signup': (context) => const SignUp1Screen(),
+        '/signup2': (context) => SignUp2Screen(
+          details: ModalRoute.of(context)!.settings.arguments! as SignUpDetails,
+        ),
       },
     );
   }

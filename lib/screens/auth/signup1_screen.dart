@@ -43,7 +43,9 @@ class _SignUp1ScreenState extends State<SignUp1Screen> {
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Please check the information you entered.')),
+      const SnackBar(
+        content: Text('Please check the information you entered.'),
+      ),
     );
   }
 

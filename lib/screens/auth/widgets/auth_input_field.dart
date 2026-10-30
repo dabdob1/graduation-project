@@ -112,11 +112,17 @@ class AuthInputField extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       child: Padding(
                         padding: const EdgeInsets.all(1),
-                        child: SvgPicture.asset(
-                          'assets/figma/auth/icon_visibility.svg',
-                          width: 20,
-                          height: 20,
-                        ),
+                        child: obscureText
+                            ? SvgPicture.asset(
+                                'assets/figma/auth/icon_visibility.svg',
+                                width: 20,
+                                height: 20,
+                              )
+                            : const Icon(
+                                Icons.visibility,
+                                size: 20,
+                                color: AppColors.shadowBlue,
+                              ),
                       ),
                     ),
                   ),

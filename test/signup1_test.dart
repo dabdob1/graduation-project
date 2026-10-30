@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_application_test/models/signup_details.dart';
 import 'package:flutter_application_test/screens/auth/signup1_screen.dart';
+import 'package:flutter_application_test/screens/auth/signup2_screen.dart';
 
 void main() {
   testWidgets('sign-up route shows the Figma first-step fields', (
@@ -18,7 +20,17 @@ void main() {
             ),
           ),
         ),
-        routes: {'/signup': (_) => const SignUp1Screen()},
+        routes: {
+          '/signup': (_) => const SignUp1Screen(),
+          '/signup2': (_) => SignUp2Screen(
+            details: const SignUpDetails(
+              fullName: 'Amina Hassan',
+              phoneNumber: '+201012345678',
+              age: '32',
+              address: 'Cairo, Egypt',
+            ),
+          ),
+        },
       ),
     );
 
@@ -34,7 +46,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('sign-up validates details and reports demo success', (
+  testWidgets('sign-up validates details and advances to step two', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(375, 812);
@@ -42,7 +54,21 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const MaterialApp(home: SignUp1Screen()));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: const SignUp1Screen(),
+        routes: {
+          '/signup2': (_) => SignUp2Screen(
+            details: const SignUpDetails(
+              fullName: 'Amina Hassan',
+              phoneNumber: '+201012345678',
+              age: '32',
+              address: 'Cairo, Egypt',
+            ),
+          ),
+        },
+      ),
+    );
     await tester.ensureVisible(find.text('Next'));
     await tester.tap(find.text('Next'));
     await tester.pump();
@@ -65,15 +91,10 @@ void main() {
     await tester.ensureVisible(find.text('Next'));
     await tester.tap(find.text('Next'));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
-    final snackBarText = tester.widget<Text>(
-      find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)),
-    );
-    expect(
-      snackBarText.data,
-      'Your details are ready for the next sign-up step.',
-    );
+    expect(find.byType(SignUp2Screen), findsOneWidget);
+    expect(find.text('Almost There!'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

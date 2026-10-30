@@ -49,12 +49,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _showUnavailableMessage(String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$feature will be available in a later step.')),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -78,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: _controller,
                         onSubmit: _submit,
                         onForgotPassword: () =>
-                            _showUnavailableMessage('Password recovery'),
+                            Navigator.of(context).pushNamed('/forgot-password'),
                         onSignUp: () =>
                             Navigator.of(context).pushNamed('/signup'),
                       ),
