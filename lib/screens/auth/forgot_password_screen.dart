@@ -8,6 +8,7 @@ import '../../models/login_credentials.dart';
 import '../../theme/app_colors.dart';
 import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
+import 'widgets/auth_subtitle.dart';
 
 /// Password recovery screen matching the Figma Forgot Password frame.
 class ForgotPasswordScreen extends StatefulWidget {
@@ -163,40 +164,29 @@ class _ForgotPasswordHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 84,
-      child: Column(
-        children: [
-          const SizedBox(
-            height: 34,
-            width: double.infinity,
-            child: Text(
-              'Forget Password',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.shadowBlue,
-                fontSize: 28,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(
+          height: 34,
+          width: double.infinity,
+          child: Text(
+            'Forget Password',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.shadowBlue,
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              height: 1.2,
             ),
           ),
-          const SizedBox(height: 8),
-          SizedBox(
-            height: 42,
-            child: Text(
-              "No worries! Enter your email address, and we'll send you an OTP to reset your password.",
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.mutedText,
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                height: 1.25,
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 8),
+        const AuthSubtitle(
+          text:
+              "No worries! Enter your email address, and we'll send\nyou an OTP to reset your password.",
+        ),
+      ],
     );
   }
 }

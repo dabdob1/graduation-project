@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_application_test/screens/auth/otp_screen.dart';
+import 'package:flutter_application_test/screens/auth/reset_password_screen.dart';
 
 void main() {
   testWidgets('OTP screen shows four boxes, continue, and resend', (
@@ -12,7 +13,14 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      const MaterialApp(home: OtpScreen(email: 'amina@example.com')),
+      MaterialApp(
+        home: const OtpScreen(email: 'amina@example.com'),
+        routes: {
+          '/reset-password': (context) => ResetPasswordScreen(
+            email: ModalRoute.of(context)!.settings.arguments! as String,
+          ),
+        },
+      ),
     );
 
     expect(find.text('Enter OTP'), findsOneWidget);
@@ -34,7 +42,14 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      const MaterialApp(home: OtpScreen(email: 'amina@example.com')),
+      MaterialApp(
+        home: const OtpScreen(email: 'amina@example.com'),
+        routes: {
+          '/reset-password': (context) => ResetPasswordScreen(
+            email: ModalRoute.of(context)!.settings.arguments! as String,
+          ),
+        },
+      ),
     );
     final fields = find.byType(TextField);
     await tester.enterText(fields.first, '1234');
@@ -47,7 +62,7 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump();
-    expect(find.text('Code verified in demo mode.'), findsOneWidget);
+    expect(find.text('Reset Password'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -60,7 +75,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     const subtitle =
-        "We've sent a verification code to your email. Enter the code below to verify your identity and continue.";
+        "We've sent a verification code to your email. Enter\nthe code below to verify your identity and continue.";
     await tester.pumpWidget(
       const MaterialApp(
         home: MediaQuery(

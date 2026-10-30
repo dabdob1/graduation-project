@@ -9,6 +9,7 @@ import '../../models/signup_account_credentials.dart';
 import '../../theme/app_colors.dart';
 import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
+import 'widgets/auth_subtitle.dart';
 
 /// Email and password step of the CareLoop sign-up flow.
 class SignUp2Screen extends StatefulWidget {
@@ -196,40 +197,29 @@ class _SignUp2Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 84,
-      child: Column(
-        children: [
-          const SizedBox(
-            height: 34,
-            width: double.infinity,
-            child: Text(
-              'Almost There!',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.shadowBlue,
-                fontSize: 28,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(
+          height: 34,
+          width: double.infinity,
+          child: Text(
+            'Almost There!',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.shadowBlue,
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              height: 1.2,
             ),
           ),
-          const SizedBox(height: 8),
-          SizedBox(
-            height: 42,
-            child: Text(
-              'Just a few more details to complete your profile and start keeping your loved ones safe.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.mutedText,
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                height: 1.25,
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 8),
+        const AuthSubtitle(
+          text:
+              'Just a few more details to complete your profile and\nstart keeping your loved ones safe.',
+        ),
+      ],
     );
   }
 }

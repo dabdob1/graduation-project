@@ -6,6 +6,7 @@ import 'screens/auth/forgot_password_screen.dart';
 import 'screens/auth/signup1_screen.dart';
 import 'screens/auth/signup2_screen.dart';
 import 'screens/auth/otp_screen.dart';
+import 'screens/auth/reset_password_screen.dart';
 import 'screens/splash/splash_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -28,6 +29,9 @@ class CareLoopApp extends StatelessWidget {
           details: ModalRoute.of(context)!.settings.arguments! as SignUpDetails,
         ),
         '/otp': (context) => OtpScreen(
+          email: ModalRoute.of(context)!.settings.arguments! as String,
+        ),
+        '/reset-password': (context) => ResetPasswordScreen(
           email: ModalRoute.of(context)!.settings.arguments! as String,
         ),
       },

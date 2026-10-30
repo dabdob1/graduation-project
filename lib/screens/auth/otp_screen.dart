@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../controllers/otp_controller.dart';
 import '../../theme/app_colors.dart';
 import 'widgets/auth_decorations.dart';
+import 'widgets/auth_subtitle.dart';
 
 /// Four-digit email verification screen.
 class OtpScreen extends StatefulWidget {
@@ -46,11 +47,13 @@ class _OtpScreenState extends State<OtpScreen> {
     }
     final accepted = await _controller.verify();
     if (!mounted) return;
-    _showMessage(
-      accepted
-          ? 'Code verified in demo mode.'
-          : 'We could not verify that code. Try again.',
-    );
+    if (accepted) {
+      await Navigator.of(
+        context,
+      ).pushNamed('/reset-password', arguments: widget.email);
+      return;
+    }
+    _showMessage('We could not verify that code. Try again.');
   }
 
   Future<void> _resend() async {
@@ -261,18 +264,9 @@ class _OtpHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 42),
-          child: Text(
-            "We've sent a verification code to your email. Enter the code below to verify your identity and continue.",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.mutedText,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              height: 1.25,
-            ),
-          ),
+        const AuthSubtitle(
+          text:
+              "We've sent a verification code to your email. Enter\nthe code below to verify your identity and continue.",
         ),
       ],
     );

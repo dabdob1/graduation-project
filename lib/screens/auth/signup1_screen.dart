@@ -5,6 +5,7 @@ import '../../models/signup_details.dart';
 import '../../theme/app_colors.dart';
 import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
+import 'widgets/auth_subtitle.dart';
 
 /// First personal-details step of the CareLoop sign-up flow.
 class SignUp1Screen extends StatefulWidget {
@@ -216,40 +217,29 @@ class _SignUpHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 84,
-      child: Column(
-        children: [
-          const SizedBox(
-            height: 34,
-            width: double.infinity,
-            child: Text(
-              'Create Your Account',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.shadowBlue,
-                fontSize: 28,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(
+          height: 34,
+          width: double.infinity,
+          child: Text(
+            'Create Your Account',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.shadowBlue,
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              height: 1.2,
             ),
           ),
-          const SizedBox(height: 8),
-          SizedBox(
-            height: 42,
-            child: Text(
-              'Join Care loop to stay connected with your loved ones and help keep them safe.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.mutedText,
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                height: 1.25,
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 8),
+        const AuthSubtitle(
+          text:
+              'Join Care loop to stay connected with your loved ones\nand help keep them safe.',
+        ),
+      ],
     );
   }
 }

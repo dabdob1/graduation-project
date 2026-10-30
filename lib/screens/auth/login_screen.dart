@@ -5,6 +5,7 @@ import '../../models/login_credentials.dart';
 import '../../theme/app_colors.dart';
 import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
+import 'widgets/auth_subtitle.dart';
 
 /// Login view for the CareLoop authentication flow.
 class LoginScreen extends StatefulWidget {
@@ -280,41 +281,28 @@ class _LoginHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-        SizedBox(
-          height: 84,
-          width: double.infinity,
-          child: Column(
-            children: [
-              const SizedBox(
-                height: 34,
-                width: double.infinity,
-                child: Text(
-                  'Welcome back',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.shadowBlue,
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
-                  ),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(
+              height: 34,
+              width: double.infinity,
+              child: Text(
+                'Welcome back',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppColors.shadowBlue,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                  height: 1.2,
                 ),
               ),
-              const SizedBox(height: 8),
-              SizedBox(
-                height: 42,
-                child: Text(
-                  'Log in to stay connected and keep your loved ones safe.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.mutedText,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    height: 1.25,
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 8),
+            const AuthSubtitle(
+              text: 'Log in to stay connected and\nkeep your loved ones safe.',
+            ),
+          ],
         ),
       ],
     );

@@ -18,6 +18,15 @@ class MockAuthService {
     return LoginValidation.email(email) == null;
   }
 
+  Future<bool> resetPassword({
+    required String email,
+    required String newPassword,
+  }) async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    return LoginValidation.email(email) == null &&
+        LoginValidation.password(newPassword) == null;
+  }
+
   Future<bool> createAccount({
     required SignUpDetails details,
     required LoginCredentials credentials,
