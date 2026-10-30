@@ -5,6 +5,7 @@ import 'screens/auth/login_screen.dart';
 import 'screens/auth/forgot_password_screen.dart';
 import 'screens/auth/signup1_screen.dart';
 import 'screens/auth/signup2_screen.dart';
+import 'screens/auth/otp_screen.dart';
 import 'screens/splash/splash_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -25,6 +26,9 @@ class CareLoopApp extends StatelessWidget {
         '/signup': (context) => const SignUp1Screen(),
         '/signup2': (context) => SignUp2Screen(
           details: ModalRoute.of(context)!.settings.arguments! as SignUpDetails,
+        ),
+        '/otp': (context) => OtpScreen(
+          email: ModalRoute.of(context)!.settings.arguments! as String,
         ),
       },
     );

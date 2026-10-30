@@ -8,6 +8,16 @@ class MockAuthService {
     return LoginValidation.email(email) == null;
   }
 
+  Future<bool> verifyOtp({required String email, required String code}) async {
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    return LoginValidation.email(email) == null && code.length == 4;
+  }
+
+  Future<bool> resendOtp(String email) async {
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    return LoginValidation.email(email) == null;
+  }
+
   Future<bool> createAccount({
     required SignUpDetails details,
     required LoginCredentials credentials,
