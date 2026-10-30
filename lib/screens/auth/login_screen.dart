@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import '../../controllers/login_controller.dart';
 import '../../models/login_credentials.dart';
 import '../../theme/app_colors.dart';
+import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
 
 /// Login view for the CareLoop authentication flow.
@@ -62,46 +62,13 @@ class _LoginScreenState extends State<LoginScreen> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final screenWidth = constraints.maxWidth;
-          final screenHeight = constraints.maxHeight;
           final contentWidth = (screenWidth - 47).clamp(0.0, 328.0).toDouble();
 
           return ClipRect(
             child: Stack(
               fit: StackFit.expand,
               children: [
-                const ColoredBox(color: AppColors.onboardingBackground),
-                Positioned(
-                  left: -97.41,
-                  top: -99.54,
-                  width: 264.555,
-                  height: 234.484,
-                  child: Center(
-                    child: Transform.rotate(
-                      angle: 78.32 * 3.141592653589793 / 180,
-                      child: SvgPicture.asset(
-                        'assets/figma/auth/decoration_top.svg',
-                        width: 191.789,
-                        height: 230.499,
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: screenWidth / 2 + 3.47,
-                  top: screenHeight - 133.12,
-                  width: 285.758,
-                  height: 264.477,
-                  child: Center(
-                    child: Transform.rotate(
-                      angle: 67.88 * 3.141592653589793 / 180,
-                      child: SvgPicture.asset(
-                        'assets/figma/auth/decoration_bottom.svg',
-                        width: 191.789,
-                        height: 230.499,
-                      ),
-                    ),
-                  ),
-                ),
+                const AuthDecorations(),
                 Center(
                   child: Transform.translate(
                     offset: const Offset(0.5, -15.5),
@@ -112,7 +79,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         onSubmit: _submit,
                         onForgotPassword: () =>
                             _showUnavailableMessage('Password recovery'),
-                        onSignUp: () => _showUnavailableMessage('Sign up'),
+                        onSignUp: () =>
+                            Navigator.of(context).pushNamed('/signup'),
                       ),
                     ),
                   ),
