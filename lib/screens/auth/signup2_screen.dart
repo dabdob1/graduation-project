@@ -46,6 +46,10 @@ class _SignUp2ScreenState extends State<SignUp2Screen> {
   Future<void> _submit() async {
     final accepted = await _controller.submit();
     if (!mounted) return;
+    if (accepted) {
+      Navigator.of(context).pushNamedAndRemoveUntil<void>('/patients', (route) => false);
+      return;
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(

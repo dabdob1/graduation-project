@@ -39,13 +39,15 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _submit() async {
     final accepted = await _controller.submit();
     if (!mounted) return;
+    if (accepted) {
+      Navigator.of(
+        context,
+      ).pushNamedAndRemoveUntil<void>('/patients', (route) => false);
+      return;
+    }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          accepted
-              ? 'Login details accepted in demo mode.'
-              : 'Check your email and password, then try again.',
-        ),
+      const SnackBar(
+        content: Text('Check your email and password, then try again.'),
       ),
     );
   }

@@ -58,7 +58,12 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      const MaterialApp(home: SignUp2Screen(details: _details)),
+      MaterialApp(
+        home: const SignUp2Screen(details: _details),
+        routes: {
+          '/patients': (_) => const Scaffold(body: Text('Patient home page')),
+        },
+      ),
     );
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), 'amina@example.com');
@@ -78,10 +83,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump();
 
-    expect(
-      find.text('Account created successfully in demo mode.'),
-      findsOneWidget,
-    );
+    expect(find.text('Patient home page'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

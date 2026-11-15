@@ -61,6 +61,7 @@ flutter:
   assets:
     - assets/figma/
     - assets/figma/auth/
+    - assets/figma/patients/
     - assets/fonts/
 
   fonts:
