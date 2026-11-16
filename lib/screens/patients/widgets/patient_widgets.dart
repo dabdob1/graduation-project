@@ -507,6 +507,7 @@ class DetailField extends StatelessWidget {
     this.keyboardType,
     this.inputFormatters,
     this.child,
+    this.flipIconHorizontally = false,
   });
 
   final String label;
@@ -517,6 +518,7 @@ class DetailField extends StatelessWidget {
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
   final Widget? child;
+  final bool flipIconHorizontally;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -538,7 +540,11 @@ class DetailField extends StatelessWidget {
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
-              decoration: patientInputDecoration(hint, icon: icon),
+              decoration: patientInputDecoration(
+                hint,
+                icon: icon,
+                flipIconHorizontally: flipIconHorizontally,
+              ),
             ),
       ),
     ],
@@ -579,45 +585,51 @@ ButtonStyle patientButtonStyle() => FilledButton.styleFrom(
 String? patientRequired(String? value) =>
     value == null || value.trim().isEmpty ? 'This field is required' : null;
 
-InputDecoration patientInputDecoration(String hint, {String? icon}) =>
-    InputDecoration(
-      hintText: hint,
-      hintStyle: const TextStyle(
-        color: patientBlue,
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-      ),
-      filled: true,
-      fillColor: Colors.white,
-      prefixIcon: icon == null
-          ? null
-          : Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SvgPicture.asset(icon, width: 20, height: 20),
-            ),
-      prefixIconConstraints: const BoxConstraints(minWidth: 48, minHeight: 20),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: patientBlue),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: patientBlue),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: patientBlue, width: 1.2),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Colors.red),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Colors.red),
-      ),
-    );
+InputDecoration patientInputDecoration(
+  String hint, {
+  String? icon,
+  bool flipIconHorizontally = false,
+}) => InputDecoration(
+  hintText: hint,
+  hintStyle: const TextStyle(
+    color: patientBlue,
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+  ),
+  filled: true,
+  fillColor: Colors.white,
+  prefixIcon: icon == null
+      ? null
+      : Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Transform.flip(
+            flipX: flipIconHorizontally,
+            child: SvgPicture.asset(icon, width: 20, height: 20),
+          ),
+        ),
+  prefixIconConstraints: const BoxConstraints(minWidth: 48, minHeight: 20),
+  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+  border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(10),
+    borderSide: const BorderSide(color: patientBlue),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(10),
+    borderSide: const BorderSide(color: patientBlue),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(10),
+    borderSide: const BorderSide(color: patientBlue, width: 1.2),
+  ),
+  errorBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(10),
+    borderSide: const BorderSide(color: Colors.red),
+  ),
+  focusedErrorBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(10),
+    borderSide: const BorderSide(color: Colors.red),
+  ),
+);
 
 InputDecoration patientDropdownDecoration(String hint, String icon) =>
     patientInputDecoration(

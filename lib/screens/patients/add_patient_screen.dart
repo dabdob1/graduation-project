@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../controllers/patient_flow_controller.dart';
 import '../../models/patient_profile.dart';
+import 'qr_scanner_page.dart';
 import 'widgets/patient_widgets.dart';
 
 class AddPatientPage extends StatefulWidget {
@@ -52,6 +53,14 @@ class _AddPatientPageState extends State<AddPatientPage> {
         (route) => route.settings.name == '/patients',
       );
     }
+  }
+
+  Future<void> _scanQrCode() async {
+    final value = await Navigator.of(context).push<String>(
+      MaterialPageRoute<String>(builder: (_) => const QrScannerPage()),
+    );
+    if (!mounted || value == null) return;
+    setState(() => _ipController.text = value);
   }
 
   @override
@@ -140,8 +149,7 @@ class _AddPatientPageState extends State<AddPatientPage> {
             const SizedBox(height: 16),
             PrimaryButton(
               label: 'Scan QR Code',
-              onPressed: () =>
-                  Navigator.pushNamed(context, '/patients/details'),
+              onPressed: _scanQrCode,
             ),
           ],
         ],

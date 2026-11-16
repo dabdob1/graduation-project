@@ -1,7 +1,9 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../controllers/patient_flow_controller.dart';
 import '../../models/patient_profile.dart';
 import 'widgets/patient_widgets.dart';
@@ -20,7 +22,17 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
   final _phone = TextEditingController();
   final _address = TextEditingController();
   final _notes = TextEditingController();
+  final _imagePicker = ImagePicker();
+  Uint8List? _photoBytes;
   String? _gender;
+
+  Future<void> _pickPhoto() async {
+    final image = await _imagePicker.pickImage(source: ImageSource.gallery);
+    if (image == null || !mounted) return;
+    final bytes = await image.readAsBytes();
+    if (!mounted) return;
+    setState(() => _photoBytes = bytes);
+  }
 
   @override
   void dispose() {
@@ -69,14 +81,23 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
             ),
             const SizedBox(height: 24),
             InkWell(
-              onTap: () {},
+              onTap: _pickPhoto,
               child: Column(
                 children: [
-                  SvgPicture.asset(
-                    '${patientAssetPath}avatar_filled.svg',
-                    width: 71,
-                    height: 70,
-                  ),
+                  _photoBytes == null
+                      ? SvgPicture.asset(
+                          '${patientAssetPath}avatar_filled.svg',
+                          width: 71,
+                          height: 70,
+                        )
+                      : ClipOval(
+                          child: Image.memory(
+                            _photoBytes!,
+                            width: 71,
+                            height: 70,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                   const SizedBox(height: 8),
                   const Text(
                     'Upload Photo',
@@ -88,7 +109,7 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
                   ),
                   const SizedBox(height: 2),
                   const Text(
-                    'Tab to add a photo',
+                    'Tap to add a photo',
                     style: TextStyle(
                       color: patientMuted,
                       fontSize: 12,
@@ -155,6 +176,7 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
               label: 'Phone Number',
               hint: 'Enter Patient phone number',
               icon: '${patientAssetPath}phone.svg',
+              flipIconHorizontally: true,
               controller: _phone,
               validator: patientRequired,
               keyboardType: TextInputType.phone,
