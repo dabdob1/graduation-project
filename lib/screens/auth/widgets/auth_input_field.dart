@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../auth_design_tokens.dart';
 import '../../../theme/app_colors.dart';
 
 /// Labeled field matching the shared authentication input design.
@@ -38,30 +39,32 @@ class AuthInputField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: 14,
+          height: AuthDesignTokens.fieldLabelHeight,
           child: Text(
             label,
             style: const TextStyle(
               color: AppColors.shadowBlue,
-              fontSize: 14,
+              fontSize: AuthDesignTokens.fieldFontSize,
               fontWeight: FontWeight.w600,
               height: 1,
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AuthDesignTokens.fieldLabelGap),
         Container(
-          height: 50,
+          height: AuthDesignTokens.fieldHeight,
           decoration: BoxDecoration(
             color: Colors.white,
             border: Border.all(color: AppColors.shadowBlue),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AuthDesignTokens.fieldRadius),
           ),
           child: Stack(
             alignment: Alignment.center,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AuthDesignTokens.fieldHorizontalPadding,
+                ),
                 child: Row(
                   children: [
                     SvgPicture.asset(
@@ -69,7 +72,7 @@ class AuthInputField extends StatelessWidget {
                       width: iconWidth,
                       height: iconHeight,
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: AuthDesignTokens.fieldIconGap),
                     Expanded(
                       child: TextFormField(
                         controller: controller,
@@ -79,7 +82,7 @@ class AuthInputField extends StatelessWidget {
                         textInputAction: textInputAction,
                         style: const TextStyle(
                           color: AppColors.shadowBlue,
-                          fontSize: 14,
+                          fontSize: AuthDesignTokens.fieldFontSize,
                           fontWeight: FontWeight.w500,
                           height: 1,
                         ),
@@ -87,7 +90,7 @@ class AuthInputField extends StatelessWidget {
                           hintText: hint,
                           hintStyle: const TextStyle(
                             color: AppColors.shadowBlue,
-                            fontSize: 14,
+                            fontSize: AuthDesignTokens.fieldFontSize,
                             fontWeight: FontWeight.w500,
                             height: 1,
                           ),
@@ -115,12 +118,10 @@ class AuthInputField extends StatelessWidget {
                         child: obscureText
                             ? SvgPicture.asset(
                                 'assets/figma/auth/icon_visibility.svg',
-                                width: 20,
-                                height: 20,
                               )
-                            : const Icon(
+                            : Icon(
                                 Icons.visibility,
-                                size: 20,
+                                size: AuthDesignTokens.visibilityIconSize.width,
                                 color: AppColors.shadowBlue,
                               ),
                       ),

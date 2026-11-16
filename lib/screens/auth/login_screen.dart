@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../controllers/login_controller.dart';
 import '../../models/login_credentials.dart';
 import '../../theme/app_colors.dart';
+import 'auth_design_tokens.dart';
 import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
 import 'widgets/auth_subtitle.dart';
@@ -59,28 +62,63 @@ class _LoginScreenState extends State<LoginScreen> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final screenWidth = constraints.maxWidth;
-          final contentWidth = (screenWidth - 47).clamp(0.0, 328.0).toDouble();
+          final screenHeight = constraints.maxHeight;
+          final screenScale = math
+              .min(
+                screenWidth / AuthDesignTokens.referenceWidth,
+                screenHeight / AuthDesignTokens.referenceHeight,
+              )
+              .clamp(AuthDesignTokens.minimumScreenScale, 1.0)
+              .toDouble();
+          final contentWidth =
+              (screenWidth *
+                      AuthDesignTokens.loginFormWidth /
+                      AuthDesignTokens.referenceWidth /
+                      screenScale)
+                  .clamp(0.0, AuthDesignTokens.loginFormWidth)
+                  .toDouble();
 
           return ClipRect(
             child: Stack(
               fit: StackFit.expand,
               children: [
                 const AuthDecorations(),
-                Center(
-                  child: Transform.translate(
-                    offset: const Offset(0.5, -15.5),
-                    child: SizedBox(
-                      width: contentWidth,
-                      child: _LoginForm(
-                        controller: _controller,
-                        onSubmit: _submit,
-                        onForgotPassword: () =>
-                            Navigator.of(context).pushNamed('/forgot-password'),
-                        onSignUp: () =>
-                            Navigator.of(context).pushNamed('/signup'),
+                LayoutBuilder(
+                  builder: (context, viewport) {
+                    return SingleChildScrollView(
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: viewport.maxHeight,
+                        ),
+                        child: Center(
+                          child: Transform.scale(
+                            scale: screenScale,
+                            child: Transform.translate(
+                              offset: Offset(
+                                0.5,
+                                AuthDesignTokens.loginVerticalOffset,
+                              ),
+                              child: SizedBox(
+                                width: contentWidth,
+                                child: _LoginForm(
+                                  controller: _controller,
+                                  onSubmit: _submit,
+                                  onForgotPassword: () => Navigator.of(
+                                    context,
+                                  ).pushNamed('/forgot-password'),
+                                  onSignUp: () => Navigator.of(
+                                    context,
+                                  ).pushNamed('/signup'),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -112,7 +150,7 @@ class _LoginForm extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _LoginHeader(),
+          const _LoginHeader(),
           const SizedBox(height: 16),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -121,8 +159,8 @@ class _LoginForm extends StatelessWidget {
                 label: 'Email',
                 hint: 'Enter your Email',
                 iconAsset: 'assets/figma/auth/icon_email.svg',
-                iconWidth: 20,
-                iconHeight: 16,
+                iconWidth: AuthDesignTokens.emailIconSize.width,
+                iconHeight: AuthDesignTokens.emailIconSize.height,
                 controller: controller.emailController,
                 validator: LoginValidation.email,
                 keyboardType: TextInputType.emailAddress,
@@ -136,8 +174,8 @@ class _LoginForm extends StatelessWidget {
                     label: 'Password',
                     hint: 'Enter your Password',
                     iconAsset: 'assets/figma/auth/icon_lock.svg',
-                    iconWidth: 16,
-                    iconHeight: 18,
+                    iconWidth: AuthDesignTokens.lockIconSize.width,
+                    iconHeight: AuthDesignTokens.lockIconSize.height,
                     controller: controller.passwordController,
                     validator: LoginValidation.password,
                     obscureText: controller.obscurePassword,
@@ -178,7 +216,7 @@ class _LoginForm extends StatelessWidget {
                 children: [
                   SizedBox(
                     width: double.infinity,
-                    height: 43,
+                    height: AuthDesignTokens.primaryButtonHeight,
                     child: FilledButton(
                       onPressed: controller.isSubmitting ? null : onSubmit,
                       style: FilledButton.styleFrom(
@@ -187,7 +225,9 @@ class _LoginForm extends StatelessWidget {
                         disabledBackgroundColor: AppColors.shadowBlue,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(
+                            AuthDesignTokens.primaryButtonRadius,
+                          ),
                         ),
                       ),
                       child: controller.isSubmitting
@@ -202,7 +242,8 @@ class _LoginForm extends StatelessWidget {
                           : const Text(
                               'Login',
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize:
+                                    AuthDesignTokens.primaryButtonFontSize,
                                 fontWeight: FontWeight.w700,
                                 height: 1,
                               ),
@@ -220,7 +261,7 @@ class _LoginForm extends StatelessWidget {
                           text: TextSpan(
                             style: const TextStyle(
                               fontFamily: 'Nunito',
-                              fontSize: 12,
+                              fontSize: AuthDesignTokens.auxiliaryFontSize,
                               fontWeight: FontWeight.w500,
                               height: 1,
                             ),
@@ -265,42 +306,42 @@ class _LoginHeader extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          width: 106,
-          height: 114,
+          width: AuthDesignTokens.loginLogoSlot.width,
+          height: AuthDesignTokens.loginLogoSlot.height,
           child: Stack(
             clipBehavior: Clip.none,
             children: [
               Positioned(
-                left: -8.99,
-                top: -16.52,
+                left: AuthDesignTokens.loginLogoOffset.dx,
+                top: AuthDesignTokens.loginLogoOffset.dy,
                 child: SvgPicture.asset(
                   'assets/figma/auth/login_logo_frame.svg',
-                  width: 134.434,
-                  height: 133.934,
+                  width: AuthDesignTokens.loginLogoArtwork.width,
+                  height: AuthDesignTokens.loginLogoArtwork.height,
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: AuthDesignTokens.headerLogoGap),
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(
-              height: 34,
+              height: AuthDesignTokens.titleSlotHeight,
               width: double.infinity,
               child: Text(
                 'Welcome back',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppColors.shadowBlue,
-                  fontSize: 28,
+                  fontSize: AuthDesignTokens.titleSize,
                   fontWeight: FontWeight.w700,
                   height: 1.2,
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AuthDesignTokens.titleSubtitleGap),
             const AuthSubtitle(
               text: 'Log in to stay connected and\nkeep your loved ones safe.',
             ),
