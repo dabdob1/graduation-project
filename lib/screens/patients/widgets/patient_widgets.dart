@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../models/patient_profile.dart';
 import '../../../theme/app_colors.dart';
 
@@ -260,7 +261,7 @@ class PatientBottomNavigation extends StatelessWidget {
             ),
             child: InkWell(
               customBorder: const CircleBorder(),
-              onTap: () {},
+              onTap: () => launchUrl(Uri(scheme: 'tel', path: '123')),
               child: Stack(
                 alignment: Alignment.center,
                 children: [

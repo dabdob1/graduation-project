@@ -74,6 +74,7 @@ test/                      Flutter widget and flow tests
 - [`flutter_svg`](https://pub.dev/packages/flutter_svg) renders SVG illustrations and icons.
 - [`mobile_scanner`](https://pub.dev/packages/mobile_scanner) scans QR codes using the device camera.
 - [`image_picker`](https://pub.dev/packages/image_picker) selects an optional patient photo from the gallery.
+- [`url_launcher`](https://pub.dev/packages/url_launcher) opens the phone dialer with the demo number prefilled.
 
 ## Demo behavior
 
