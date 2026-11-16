@@ -46,4 +46,26 @@ void main() {
     expect(find.byType(SingleChildScrollView), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'opening the keyboard keeps the login form at its size and spot',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(375, 812);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetViewInsets);
+
+      await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+      final title = find.text('Welcome back');
+      final topBeforeKeyboard = tester.getTopLeft(title).dy;
+
+      tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(tester.getTopLeft(title).dy, closeTo(topBeforeKeyboard, 0.1));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -59,10 +59,12 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.onboardingBackground,
+      resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final screenWidth = constraints.maxWidth;
           final screenHeight = constraints.maxHeight;
+          final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
           final screenScale = math
               .min(
                 screenWidth / AuthDesignTokens.referenceWidth,
@@ -83,42 +85,45 @@ class _LoginScreenState extends State<LoginScreen> {
               fit: StackFit.expand,
               children: [
                 const AuthDecorations(),
-                LayoutBuilder(
-                  builder: (context, viewport) {
-                    return SingleChildScrollView(
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: viewport.maxHeight,
-                        ),
-                        child: Center(
-                          child: Transform.scale(
-                            scale: screenScale,
-                            child: Transform.translate(
-                              offset: Offset(
-                                0.5,
-                                AuthDesignTokens.loginVerticalOffset,
-                              ),
-                              child: SizedBox(
-                                width: contentWidth,
-                                child: _LoginForm(
-                                  controller: _controller,
-                                  onSubmit: _submit,
-                                  onForgotPassword: () => Navigator.of(
-                                    context,
-                                  ).pushNamed('/forgot-password'),
-                                  onSignUp: () => Navigator.of(
-                                    context,
-                                  ).pushNamed('/signup'),
-                                ),
+                AnimatedPositioned(
+                  duration: const Duration(milliseconds: 180),
+                  curve: Curves.easeOut,
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  bottom: keyboardInset,
+                  child: SingleChildScrollView(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    child: ConstrainedBox(
+                      // Keep the form centered against the full screen while
+                      // the visible scroll area ends above the keyboard.
+                      constraints: BoxConstraints(minHeight: screenHeight),
+                      child: Center(
+                        child: Transform.scale(
+                          scale: screenScale,
+                          child: Transform.translate(
+                            offset: Offset(
+                              0.5,
+                              AuthDesignTokens.loginVerticalOffset,
+                            ),
+                            child: SizedBox(
+                              width: contentWidth,
+                              child: _LoginForm(
+                                controller: _controller,
+                                onSubmit: _submit,
+                                onForgotPassword: () => Navigator.of(
+                                  context,
+                                ).pushNamed('/forgot-password'),
+                                onSignUp: () =>
+                                    Navigator.of(context).pushNamed('/signup'),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    );
-                  },
+                    ),
+                  ),
                 ),
               ],
             ),
