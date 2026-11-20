@@ -14,6 +14,10 @@ import 'screens/patients/patient_list_screen.dart';
 import 'screens/patients/add_patient_screen.dart';
 import 'screens/patients/patient_details_screen.dart';
 import 'screens/patients/patient_profile_screen.dart';
+import 'screens/patients/patient_record_screen.dart';
+import 'screens/patients/all_patients_screen.dart';
+import 'screens/notifications/notification_screen.dart';
+import 'models/patient_profile.dart';
 
 // Holds app-wide configuration and the first screen shown at launch.
 class CareLoopApp extends StatelessWidget {
@@ -31,6 +35,12 @@ class CareLoopApp extends StatelessWidget {
         '/patients/list': (context) => const PatientListPage(),
         '/patients/add': (context) => const AddPatientPage(),
         '/patients/profile': (context) => const PatientProfilePage(),
+        '/patients/record': (context) => PatientRecordScreen(
+          patient:
+              ModalRoute.of(context)?.settings.arguments as PatientProfile?,
+        ),
+        '/patients/all': (context) => const AllPatientsPage(),
+        '/notifications': (context) => const NotificationPage(),
         '/patients/details': (context) => const PatientDetailsFormPage(),
         '/login': (context) => const LoginScreen(),
         '/forgot-password': (context) => const ForgotPasswordScreen(),

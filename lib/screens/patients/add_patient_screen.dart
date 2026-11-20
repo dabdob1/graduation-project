@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../controllers/patient_flow_controller.dart';
-import '../../models/patient_profile.dart';
+import '../../models/patient_demo_data.dart';
 import 'qr_scanner_page.dart';
 import 'widgets/patient_widgets.dart';
 
@@ -38,15 +38,7 @@ class _AddPatientPageState extends State<AddPatientPage> {
     if (_newPatient) {
       Navigator.pushNamed(context, '/patients/details');
     } else {
-      patientFlowController.addPatient(
-        PatientProfile(
-          fullName: 'Bishoy Ashraf',
-          gender: 'Male',
-          age: '72',
-          phoneNumber: '',
-          address: '',
-        ),
-      );
+      patientFlowController.addPatient(demoPatientRecord);
       Navigator.pushNamedAndRemoveUntil(
         context,
         '/patients/list',
@@ -147,10 +139,7 @@ class _AddPatientPageState extends State<AddPatientPage> {
               ),
             ),
             const SizedBox(height: 16),
-            PrimaryButton(
-              label: 'Scan QR Code',
-              onPressed: _scanQrCode,
-            ),
+            PrimaryButton(label: 'Scan QR Code', onPressed: _scanQrCode),
           ],
         ],
       ),

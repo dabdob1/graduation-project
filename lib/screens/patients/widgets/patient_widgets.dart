@@ -21,7 +21,9 @@ class PatientScaffold extends StatelessWidget {
     this.showBack = false,
     this.showNotification = false,
     this.showCaregiverHeader = false,
+    this.caregiverHeaderScale = 1,
     this.contentTop = 50,
+    this.contentMaxWidth = patientPageWidth,
     this.bottomNavigationBar,
   });
 
@@ -29,7 +31,9 @@ class PatientScaffold extends StatelessWidget {
   final bool showBack;
   final bool showNotification;
   final bool showCaregiverHeader;
+  final double caregiverHeaderScale;
   final double contentTop;
+  final double contentMaxWidth;
   final Widget? bottomNavigationBar;
 
   @override
@@ -45,35 +49,36 @@ class PatientScaffold extends StatelessWidget {
               width: constraints.maxWidth,
               height: contentTop,
               child: Stack(
-                clipBehavior: Clip.hardEdge,
+                clipBehavior: Clip.none,
                 children: [
                   Positioned.fill(
-                    child: ClipRect(
-                      child: OverflowBox(
-                        alignment: Alignment.topLeft,
-                        maxWidth: double.infinity,
-                        maxHeight: double.infinity,
-                        child: Transform.translate(
-                          offset: Offset(
-                            constraints.maxWidth * .25 + 58.25,
-                            -132,
-                          ),
-                          child: const SizedBox(
-                            width: 334.625,
-                            height: 298.933,
-                            child: TopDecoration(),
-                          ),
+                    child: OverflowBox(
+                      alignment: Alignment.topLeft,
+                      maxWidth: double.infinity,
+                      maxHeight: double.infinity,
+                      child: Transform.translate(
+                        offset: Offset(
+                          constraints.maxWidth * .25 + 58.25,
+                          -132,
+                        ),
+                        child: const SizedBox(
+                          width: 334.625,
+                          height: 298.933,
+                          child: TopDecoration(),
                         ),
                       ),
                     ),
                   ),
                   if (showCaregiverHeader)
-                    const Positioned(
+                    Positioned(
                       left: 24,
-                      top: 50,
-                      width: patientPageWidth,
-                      height: 50,
-                      child: CaregiverHeader(),
+                      top: 50 * caregiverHeaderScale,
+                      width: math.min(
+                        patientPageWidth,
+                        math.max(0.0, constraints.maxWidth - 48),
+                      ),
+                      height: 50 * caregiverHeaderScale,
+                      child: CaregiverHeader(scale: caregiverHeaderScale),
                     ),
                   if (showBack)
                     Positioned(
@@ -104,11 +109,16 @@ class PatientScaffold extends StatelessWidget {
                 ],
               ),
             ),
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: patientPageWidth),
-                child: body,
-              ),
+            LayoutBuilder(
+              builder: (context, bodyConstraints) {
+                final width = math.min(
+                  contentMaxWidth,
+                  math.max(0.0, bodyConstraints.maxWidth - 48),
+                );
+                return Center(
+                  child: SizedBox(width: width, child: body),
+                );
+              },
             ),
           ],
         ),
@@ -134,24 +144,26 @@ class TopDecoration extends StatelessWidget {
 }
 
 class CaregiverHeader extends StatelessWidget {
-  const CaregiverHeader();
+  const CaregiverHeader({this.scale = 1});
+
+  final double scale;
 
   @override
   Widget build(BuildContext context) => SizedBox(
     width: patientPageWidth,
-    height: 50,
+    height: 50 * scale,
     child: Row(
       children: [
         ClipOval(
           child: Image.asset(
-            '${patientAssetPath}caregiver_avatar.png',
-            width: 50,
-            height: 50,
+            '${patientAssetPath}screens/caregiver_profile.png',
+            width: 50 * scale,
+            height: 50 * scale,
             fit: BoxFit.cover,
           ),
         ),
-        const SizedBox(width: 8),
-        const Column(
+        SizedBox(width: 8 * scale),
+        Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -159,7 +171,7 @@ class CaregiverHeader extends StatelessWidget {
               'David Usama',
               style: TextStyle(
                 color: patientBlue,
-                fontSize: 15,
+                fontSize: 15 * scale,
                 fontWeight: FontWeight.w700,
                 height: 1.1,
               ),
@@ -168,7 +180,7 @@ class CaregiverHeader extends StatelessWidget {
               'Family caregiver',
               style: TextStyle(
                 color: patientBlue,
-                fontSize: 11,
+                fontSize: 11 * scale,
                 fontWeight: FontWeight.w500,
                 height: 1.25,
               ),
@@ -176,7 +188,11 @@ class CaregiverHeader extends StatelessWidget {
           ],
         ),
         const Spacer(),
-        const SizedBox(width: 28, height: 28, child: NotificationIcon()),
+        SizedBox(
+          width: 28 * scale,
+          height: 28 * scale,
+          child: const NotificationIcon(),
+        ),
       ],
     ),
   );
@@ -186,8 +202,14 @@ class NotificationIcon extends StatelessWidget {
   const NotificationIcon();
 
   @override
-  Widget build(BuildContext context) =>
-      SvgPicture.asset('${patientAssetPath}notification.svg');
+  Widget build(BuildContext context) => InkWell(
+    onTap: () {
+      if (ModalRoute.of(context)?.settings.name != '/notifications') {
+        Navigator.of(context).pushNamed('/notifications');
+      }
+    },
+    child: SvgPicture.asset('${patientAssetPath}notification.svg'),
+  );
 }
 
 class PatientBottomNavigation extends StatelessWidget {
@@ -195,21 +217,41 @@ class PatientBottomNavigation extends StatelessWidget {
     required this.onPatientTap,
     required this.onProfileTap,
     this.patientActive = false,
+    this.profileActive = false,
+    this.redCallButton = false,
+    this.scale = 1,
+    this.patientIcon = 'assets/figma/patients/wheelchair.svg',
+    this.profileIcon = 'assets/figma/patients/user.svg',
+    this.patientIconWidth,
+    this.patientIconHeight,
+    this.profileIconWidth,
+    this.profileIconHeight,
+    this.iconGap = 3,
   });
 
   final VoidCallback onPatientTap;
   final VoidCallback onProfileTap;
   final bool patientActive;
+  final bool profileActive;
+  final bool redCallButton;
+  final double scale;
+  final String patientIcon;
+  final String profileIcon;
+  final double? patientIconWidth;
+  final double? patientIconHeight;
+  final double? profileIconWidth;
+  final double? profileIconHeight;
+  final double iconGap;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 105,
+    height: 105 * scale,
     child: Stack(
       clipBehavior: Clip.none,
       alignment: Alignment.topCenter,
       children: [
         Positioned.fill(
-          top: 30,
+          top: 30 * scale,
           child: Container(
             decoration: BoxDecoration(
               color: const Color(0x40FFFFFF),
@@ -230,15 +272,24 @@ class PatientBottomNavigation extends StatelessWidget {
               children: [
                 NavItem(
                   label: 'Patient',
-                  icon: 'assets/figma/patients/wheelchair.svg',
+                  icon: patientIcon,
                   onTap: onPatientTap,
                   selected: patientActive,
+                  scale: scale,
+                  iconWidth: patientIconWidth,
+                  iconHeight: patientIconHeight,
+                  iconGap: iconGap,
                 ),
-                const SizedBox(width: 60),
+                SizedBox(width: 60 * scale),
                 NavItem(
                   label: 'Profile',
-                  icon: 'assets/figma/patients/user.svg',
+                  icon: profileIcon,
                   onTap: onProfileTap,
+                  selected: profileActive,
+                  scale: scale,
+                  iconWidth: profileIconWidth,
+                  iconHeight: profileIconHeight,
+                  iconGap: iconGap,
                 ),
               ],
             ),
@@ -247,8 +298,8 @@ class PatientBottomNavigation extends StatelessWidget {
         Positioned(
           top: 0,
           child: Container(
-            width: 64,
-            height: 64,
+            width: 64 * scale,
+            height: 64 * scale,
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
               boxShadow: [
@@ -266,28 +317,50 @@ class PatientBottomNavigation extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   SvgPicture.asset(
-                    '${patientAssetPath}call_button_circle.svg',
-                    width: 64,
-                    height: 64,
+                    redCallButton
+                        ? '${patientAssetPath}screens/profile_call_circle.svg'
+                        : '${patientAssetPath}call_button_circle.svg',
+                    width: (redCallButton ? 66.394 : 64) * scale,
+                    height: (redCallButton ? 66.394 : 64) * scale,
                   ),
-                  Stack(
-                    children: [
-                      SvgPicture.asset(
-                        '${patientAssetPath}call_phone.svg',
-                        width: 20,
-                        height: 20,
-                      ),
-                      Positioned(
-                        left: 10,
-                        top: 4,
-                        width: 6,
-                        height: 6,
-                        child: SvgPicture.asset(
-                          '${patientAssetPath}call_vector.svg',
+                  if (redCallButton)
+                    Stack(
+                      children: [
+                        SvgPicture.asset(
+                          '${patientAssetPath}screens/profile_call_icon.svg',
+                          width: 20 * scale,
+                          height: 20 * scale,
                         ),
-                      ),
-                    ],
-                  ),
+                        Positioned(
+                          left: 10 * scale,
+                          top: 4 * scale,
+                          width: 6 * scale,
+                          height: 6 * scale,
+                          child: SvgPicture.asset(
+                            '${patientAssetPath}screens/profile_call_vector.svg',
+                          ),
+                        ),
+                      ],
+                    )
+                  else
+                    Stack(
+                      children: [
+                        SvgPicture.asset(
+                          '${patientAssetPath}call_phone.svg',
+                          width: 20 * scale,
+                          height: 20 * scale,
+                        ),
+                        Positioned(
+                          left: 10 * scale,
+                          top: 4 * scale,
+                          width: 6 * scale,
+                          height: 6 * scale,
+                          child: SvgPicture.asset(
+                            '${patientAssetPath}call_vector.svg',
+                          ),
+                        ),
+                      ],
+                    ),
                 ],
               ),
             ),
@@ -304,28 +377,40 @@ class NavItem extends StatelessWidget {
     required this.icon,
     required this.onTap,
     this.selected = false,
+    this.scale = 1,
+    this.iconWidth,
+    this.iconHeight,
+    this.iconGap = 3,
   });
 
   final String label;
   final String icon;
   final VoidCallback onTap;
   final bool selected;
+  final double scale;
+  final double? iconWidth;
+  final double? iconHeight;
+  final double iconGap;
 
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
     child: SizedBox(
-      width: 64,
+      width: 64 * scale,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SvgPicture.asset(icon, width: 22, height: 24),
-          const SizedBox(height: 3),
+          SvgPicture.asset(
+            icon,
+            width: (iconWidth ?? 22) * scale,
+            height: (iconHeight ?? 24) * scale,
+          ),
+          SizedBox(height: iconGap * scale),
           Text(
             label,
             style: TextStyle(
               color: patientBlue,
-              fontSize: 14,
+              fontSize: 14 * scale,
               fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
             ),
           ),
@@ -692,7 +777,8 @@ class PatientListCard extends StatelessWidget {
             children: [
               ClipOval(
                 child: Image.asset(
-                  '${patientAssetPath}patient_avatar.png',
+                  patient?.avatarAsset ??
+                      '${patientAssetPath}patient_avatar.png',
                   width: 55,
                   height: 55,
                   fit: BoxFit.cover,
@@ -757,24 +843,36 @@ class PatientListCard extends StatelessWidget {
             color: patientPale,
             borderRadius: BorderRadius.circular(10),
           ),
-          child: const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'View Patient Details',
-                style: TextStyle(
-                  color: Color(0xFF00669C),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
+          child: Material(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => Navigator.pushNamed(
+                context,
+                '/patients/record',
+                arguments: patient,
               ),
-              SizedBox(width: 8),
-              SizedBox(
-                width: 5,
-                height: 10,
-                child: ArrowIcon(asset: 'list_arrow_tiny.svg'),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'View Patient Details',
+                    style: TextStyle(
+                      color: Color(0xFF00669C),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  SizedBox(
+                    width: 5,
+                    height: 10,
+                    child: ArrowIcon(asset: 'list_arrow_tiny.svg'),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ],
@@ -797,14 +895,23 @@ class PatientAction extends StatelessWidget {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SvgPicture.asset(icon, width: 18, height: 16),
+        SvgPicture.asset(
+          icon,
+          width: label == 'Live Camera' ? 19 : 12,
+          height: label == 'Live Camera' ? 14 : 16,
+        ),
         const SizedBox(width: 8),
-        Text(
-          label,
-          style: const TextStyle(
-            color: Color(0xFF00669C),
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            softWrap: false,
+            style: const TextStyle(
+              color: Color(0xFF00669C),
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],

@@ -57,7 +57,7 @@ class _PatientListPageState extends State<PatientListPage> {
                   ),
                 ),
                 InkWell(
-                  onTap: () {},
+                  onTap: () => Navigator.pushNamed(context, '/patients/all'),
                   child: const Row(
                     children: [
                       Text(
@@ -84,7 +84,8 @@ class _PatientListPageState extends State<PatientListPage> {
           if (patients.isEmpty)
             const PatientListCard()
           else
-            for (final patient in patients) PatientListCard(patient: patient),
+            for (final patient in patients.take(2))
+              PatientListCard(patient: patient),
           const SizedBox(height: 24),
           SizedBox(
             width: patientPageWidth,
