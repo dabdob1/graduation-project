@@ -9,6 +9,7 @@ import '../../models/signup_account_credentials.dart';
 import '../../theme/app_colors.dart';
 import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
+import 'widgets/auth_keyboard_viewport.dart';
 import 'widgets/auth_subtitle.dart';
 
 /// Email and password step of the CareLoop sign-up flow.
@@ -47,7 +48,9 @@ class _SignUp2ScreenState extends State<SignUp2Screen> {
     final accepted = await _controller.submit();
     if (!mounted) return;
     if (accepted) {
-      Navigator.of(context).pushNamedAndRemoveUntil<void>('/patients', (route) => false);
+      Navigator.of(
+        context,
+      ).pushNamedAndRemoveUntil<void>('/patients', (route) => false);
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
@@ -65,13 +68,14 @@ class _SignUp2ScreenState extends State<SignUp2Screen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.onboardingBackground,
+      resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) => ClipRect(
           child: Stack(
             fit: StackFit.expand,
             children: [
               const AuthDecorations(),
-              SingleChildScrollView(
+              AuthKeyboardViewport(
                 child: Padding(
                   padding: const EdgeInsets.only(top: 125, bottom: 24),
                   child: Center(

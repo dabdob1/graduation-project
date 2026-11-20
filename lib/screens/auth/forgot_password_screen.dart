@@ -8,6 +8,7 @@ import '../../models/login_credentials.dart';
 import '../../theme/app_colors.dart';
 import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
+import 'widgets/auth_keyboard_viewport.dart';
 import 'widgets/auth_subtitle.dart';
 
 /// Password recovery screen matching the Figma Forgot Password frame.
@@ -57,74 +58,81 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.onboardingBackground,
+      resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) => ClipRect(
           child: Stack(
             fit: StackFit.expand,
             children: [
               const AuthDecorations(),
-              Center(
-                child: Transform.translate(
-                  offset: const Offset(0.5, -132.5),
-                  child: SizedBox(
-                    width: (constraints.maxWidth - 47)
-                        .clamp(0.0, 328.0)
-                        .toDouble(),
-                    child: Form(
-                      key: _controller.formKey,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const _ForgotPasswordHeader(),
-                          const SizedBox(height: 24),
-                          AuthInputField(
-                            label: 'Email',
-                            hint: 'Enter your Email',
-                            iconAsset: 'assets/figma/auth/icon_email.svg',
-                            iconWidth: 20,
-                            iconHeight: 16,
-                            controller: _controller.emailController,
-                            validator: LoginValidation.email,
-                            keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.done,
-                          ),
-                          const SizedBox(height: 24),
-                          SizedBox(
-                            height: 43,
-                            child: FilledButton(
-                              onPressed: _controller.isSubmitting
-                                  ? null
-                                  : _submit,
-                              style: FilledButton.styleFrom(
-                                padding: const EdgeInsets.all(8),
-                                backgroundColor: AppColors.shadowBlue,
-                                disabledBackgroundColor: AppColors.shadowBlue,
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
+              AuthKeyboardViewport(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Center(
+                    child: Transform.translate(
+                      offset: const Offset(0.5, -132.5),
+                      child: SizedBox(
+                        width: (constraints.maxWidth - 47)
+                            .clamp(0.0, 328.0)
+                            .toDouble(),
+                        child: Form(
+                          key: _controller.formKey,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const _ForgotPasswordHeader(),
+                              const SizedBox(height: 24),
+                              AuthInputField(
+                                label: 'Email',
+                                hint: 'Enter your Email',
+                                iconAsset: 'assets/figma/auth/icon_email.svg',
+                                iconWidth: 20,
+                                iconHeight: 16,
+                                controller: _controller.emailController,
+                                validator: LoginValidation.email,
+                                keyboardType: TextInputType.emailAddress,
+                                textInputAction: TextInputAction.done,
+                              ),
+                              const SizedBox(height: 24),
+                              SizedBox(
+                                height: 43,
+                                child: FilledButton(
+                                  onPressed: _controller.isSubmitting
+                                      ? null
+                                      : _submit,
+                                  style: FilledButton.styleFrom(
+                                    padding: const EdgeInsets.all(8),
+                                    backgroundColor: AppColors.shadowBlue,
+                                    disabledBackgroundColor:
+                                        AppColors.shadowBlue,
+                                    foregroundColor: Colors.white,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  child: _controller.isSubmitting
+                                      ? const SizedBox(
+                                          width: 18,
+                                          height: 18,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : const Text(
+                                          'Continue',
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w700,
+                                            height: 1,
+                                          ),
+                                        ),
                                 ),
                               ),
-                              child: _controller.isSubmitting
-                                  ? const SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                  : const Text(
-                                      'Continue',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w700,
-                                        height: 1,
-                                      ),
-                                    ),
-                            ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

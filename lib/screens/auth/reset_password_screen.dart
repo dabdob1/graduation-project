@@ -8,6 +8,7 @@ import '../../models/reset_password.dart';
 import '../../theme/app_colors.dart';
 import 'widgets/auth_decorations.dart';
 import 'widgets/auth_input_field.dart';
+import 'widgets/auth_keyboard_viewport.dart';
 import 'widgets/auth_subtitle.dart';
 
 /// New password screen matching the supplied Reset Password design.
@@ -66,13 +67,14 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.onboardingBackground,
+      resizeToAvoidBottomInset: false,
       body: LayoutBuilder(
         builder: (context, constraints) => ClipRect(
           child: Stack(
             fit: StackFit.expand,
             children: [
               const AuthDecorations(),
-              SingleChildScrollView(
+              AuthKeyboardViewport(
                 child: Padding(
                   padding: const EdgeInsets.only(top: 150, bottom: 24),
                   child: Center(
