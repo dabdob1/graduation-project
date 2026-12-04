@@ -677,6 +677,27 @@ ButtonStyle patientButtonStyle() => FilledButton.styleFrom(
 String? patientRequired(String? value) =>
     value == null || value.trim().isEmpty ? 'This field is required' : null;
 
+Future<void> openPatientLocation(BuildContext context, String address) async {
+  final query = address.trim();
+  if (query.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Patient address is not available.')),
+    );
+    return;
+  }
+
+  final mapsUri = Uri.https('www.google.com', '/maps/search/', {
+    'api': '1',
+    'query': query,
+  });
+  final opened = await launchUrl(mapsUri, mode: LaunchMode.externalApplication);
+  if (!opened && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Could not open Google Maps.')),
+    );
+  }
+}
+
 InputDecoration patientInputDecoration(
   String hint, {
   String? icon,
@@ -848,6 +869,10 @@ class PatientListCard extends StatelessWidget {
                 child: PatientAction(
                   label: 'Location',
                   icon: '${patientAssetPath}location.svg',
+                  onTap: () => openPatientLocation(
+                    context,
+                    patient?.address ?? 'Villa 27 - El-Shrouk city - Cairo',
+                  ),
                 ),
               ),
             ],
@@ -898,40 +923,45 @@ class PatientListCard extends StatelessWidget {
 }
 
 class PatientAction extends StatelessWidget {
-  const PatientAction({required this.label, required this.icon});
+  const PatientAction({required this.label, required this.icon, this.onTap});
   final String label;
   final String icon;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
-    height: 36,
-    decoration: BoxDecoration(
-      color: patientPale,
+  Widget build(BuildContext context) => Material(
+    color: patientPale,
+    borderRadius: BorderRadius.circular(10),
+    child: InkWell(
+      onTap: onTap,
       borderRadius: BorderRadius.circular(10),
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        SvgPicture.asset(
-          icon,
-          width: label == 'Live Camera' ? 19 : 12,
-          height: label == 'Live Camera' ? 14 : 16,
-        ),
-        const SizedBox(width: 8),
-        Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            softWrap: false,
-            style: const TextStyle(
-              color: Color(0xFF00669C),
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
+      child: SizedBox(
+        height: 36,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              icon,
+              width: label == 'Live Camera' ? 19 : 12,
+              height: label == 'Live Camera' ? 14 : 16,
             ),
-          ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                softWrap: false,
+                style: const TextStyle(
+                  color: Color(0xFF00669C),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     ),
   );
 }

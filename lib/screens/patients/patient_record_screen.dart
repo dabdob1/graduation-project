@@ -106,6 +106,7 @@ class PatientRecordScreen extends StatelessWidget {
                 child: PatientAction(
                   label: 'Location',
                   icon: '${patientAssetPath}location.svg',
+                  onTap: () => openPatientLocation(context, record.address),
                 ),
               ),
             ],
