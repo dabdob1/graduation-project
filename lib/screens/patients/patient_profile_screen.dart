@@ -59,7 +59,7 @@ class PatientProfilePage extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: PatientBottomNavigation(
-        onPatientTap: () => Navigator.pushNamed(context, '/patients'),
+        onPatientTap: () => openPatientListTab(context),
         onProfileTap: () => Navigator.pushNamed(context, '/patients/profile'),
         profileActive: true,
         redCallButton: true,

@@ -9,7 +9,6 @@ import 'screens/auth/otp_screen.dart';
 import 'screens/auth/reset_password_screen.dart';
 import 'screens/splash/splash_screen.dart';
 import 'theme/app_theme.dart';
-import 'screens/patients/patient_home_screen.dart';
 import 'screens/patients/patient_list_screen.dart';
 import 'screens/patients/add_patient_screen.dart';
 import 'screens/patients/patient_details_screen.dart';
@@ -31,7 +30,7 @@ class CareLoopApp extends StatelessWidget {
       theme: AppTheme.light,
       home: const SplashScreen(),
       routes: {
-        '/patients': (context) => const PatientHomePage(),
+        '/patients': (context) => const PatientListPage(),
         '/patients/list': (context) => const PatientListPage(),
         '/patients/add': (context) => const AddPatientPage(),
         '/patients/profile': (context) => const PatientProfilePage(),

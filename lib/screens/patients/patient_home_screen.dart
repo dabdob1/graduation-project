@@ -54,7 +54,7 @@ class _PatientHomePageState extends State<PatientHomePage> {
     showCaregiverHeader: true,
     contentTop: 124,
     bottomNavigationBar: PatientBottomNavigation(
-      onPatientTap: () => Navigator.pushNamed(context, '/patients/list'),
+      onPatientTap: () => openPatientListTab(context),
       onProfileTap: () => Navigator.pushNamed(context, '/patients/profile'),
     ),
   );

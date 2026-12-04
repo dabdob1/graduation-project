@@ -100,7 +100,7 @@ class _PatientListPageState extends State<PatientListPage> {
       showCaregiverHeader: true,
       contentTop: 124,
       bottomNavigationBar: PatientBottomNavigation(
-        onPatientTap: () => Navigator.pushNamed(context, '/patients'),
+        onPatientTap: () => openPatientListTab(context),
         onProfileTap: () => Navigator.pushNamed(context, '/patients/profile'),
         patientActive: true,
       ),

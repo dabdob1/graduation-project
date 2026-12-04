@@ -15,6 +15,12 @@ const patientMuted = Color(0xFF838383);
 const patientPale = Color(0xFFCEE8F8);
 const patientPageWidth = 327.0;
 
+void openPatientListTab(BuildContext context) {
+  final currentRoute = ModalRoute.of(context)?.settings.name;
+  if (currentRoute == '/patients/list' || currentRoute == '/patients') return;
+  Navigator.of(context).pushReplacementNamed('/patients/list');
+}
+
 class PatientScaffold extends StatelessWidget {
   const PatientScaffold({
     required this.body,
@@ -771,49 +777,60 @@ class PatientListCard extends StatelessWidget {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              ClipOval(
-                child: Image.asset(
-                  patient?.avatarAsset ??
-                      '${patientAssetPath}patient_avatar.png',
-                  width: 55,
-                  height: 55,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      patient?.fullName ?? 'Bishoy Ashraf',
-                      style: const TextStyle(
-                        color: patientBlue,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => Navigator.pushNamed(
+              context,
+              '/patients/record',
+              arguments: patient,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  ClipOval(
+                    child: Image.asset(
+                      patient?.avatarAsset ??
+                          '${patientAssetPath}patient_avatar.png',
+                      width: 55,
+                      height: 55,
+                      fit: BoxFit.cover,
                     ),
-                    Text(
-                      'Age : ${patient?.age ?? '72'}    ${patient?.gender ?? 'Male'}',
-                      style: const TextStyle(
-                        color: Color(0xB5353535),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          patient?.fullName ?? 'Bishoy Ashraf',
+                          style: const TextStyle(
+                            color: patientBlue,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          'Age : ${patient?.age ?? '72'}    ${patient?.gender ?? 'Male'}',
+                          style: const TextStyle(
+                            color: Color(0xB5353535),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(
+                    width: 8,
+                    height: 14,
+                    child: ArrowIcon(asset: 'list_arrow_small.svg'),
+                  ),
+                ],
               ),
-              const SizedBox(
-                width: 8,
-                height: 14,
-                child: ArrowIcon(asset: 'list_arrow_small.svg'),
-              ),
-            ],
+            ),
           ),
         ),
         Padding(
