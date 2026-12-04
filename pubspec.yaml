@@ -63,6 +63,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/LOGO.png
     - assets/figma/
     - assets/figma/auth/
     - assets/figma/patients/
@@ -81,9 +82,9 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: assets/figma/care_loop_logo.svg
+  image_path: assets/LOGO.png
   adaptive_icon_background: '#F1F9FD'
-  adaptive_icon_foreground: assets/figma/care_loop_logo.svg
+  adaptive_icon_foreground: assets/LOGO.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
