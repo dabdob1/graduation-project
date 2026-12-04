@@ -135,6 +135,14 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
               child: DropdownButtonFormField<String>(
                 initialValue: _gender,
                 isExpanded: true,
+                hint: const Text(
+                  'Enter Patient gender',
+                  style: TextStyle(
+                    color: patientBlue,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
                 decoration: patientDropdownDecoration(
                   'Enter Patient gender',
                   '${patientAssetPath}gender.svg',
@@ -146,10 +154,18 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
                 ),
                 icon: Transform.rotate(
                   angle: math.pi / 2,
-                  child: SvgPicture.asset(
-                    '${patientAssetPath}back_arrow.svg',
-                    width: 7,
-                    height: 12,
+                  child: SizedBox(
+                    key: const ValueKey('gender-dropdown-arrow'),
+                    width: 14,
+                    height: 14,
+                    child: Center(
+                      child: SvgPicture.asset(
+                        '${patientAssetPath}back_arrow.svg',
+                        width: 7,
+                        height: 10,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
                 ),
                 items: const [
