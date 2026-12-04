@@ -135,6 +135,11 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
               child: DropdownButtonFormField<String>(
                 initialValue: _gender,
                 isExpanded: true,
+                dropdownColor: const Color(0xFFF1F9FD),
+                borderRadius: BorderRadius.circular(12),
+                elevation: 8,
+                menuMaxHeight: 120,
+                itemHeight: 52,
                 hint: const Text(
                   'Enter Patient gender',
                   style: TextStyle(
@@ -169,8 +174,14 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
                   ),
                 ),
                 items: const [
-                  DropdownMenuItem(value: 'Female', child: Text('Female')),
-                  DropdownMenuItem(value: 'Male', child: Text('Male')),
+                  DropdownMenuItem(
+                    value: 'Female',
+                    child: _GenderMenuOption('Female'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'Male',
+                    child: _GenderMenuOption('Male'),
+                  ),
                 ],
                 onChanged: (value) => setState(() => _gender = value),
                 validator: (value) =>
@@ -225,6 +236,25 @@ class _PatientDetailsFormPageState extends State<PatientDetailsFormPage> {
             PrimaryButton(label: 'Add', onPressed: _save),
           ],
         ),
+      ),
+    ),
+  );
+}
+
+class _GenderMenuOption extends StatelessWidget {
+  const _GenderMenuOption(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: Text(
+      label,
+      style: const TextStyle(
+        color: patientBlue,
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
       ),
     ),
   );
