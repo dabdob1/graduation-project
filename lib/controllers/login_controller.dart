@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../models/login_credentials.dart';
-import '../services/mock_auth_service.dart';
+import '../services/careloop_auth_service.dart';
 
 /// Coordinates Login form state and delegates authentication to a service.
 class LoginController extends ChangeNotifier {
-  LoginController({MockAuthService? authService})
-    : _authService = authService ?? MockAuthService();
+  LoginController({CareLoopAuthService? authService})
+    : _authService = authService ?? CareLoopAuthService.instance;
 
-  final MockAuthService _authService;
+  final CareLoopAuthService _authService;
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
   bool obscurePassword = true;
   bool isSubmitting = false;
+  String? errorMessage;
 
   void togglePasswordVisibility() {
     obscurePassword = !obscurePassword;
@@ -27,14 +28,22 @@ class LoginController extends ChangeNotifier {
     }
 
     isSubmitting = true;
+    errorMessage = null;
     notifyListeners();
     try {
-      return await _authService.signIn(
+      await _authService.signIn(
         LoginCredentials(
           email: emailController.text.trim(),
           password: passwordController.text,
         ),
       );
+      return true;
+    } on AuthApiException catch (error) {
+      errorMessage = error.message;
+      return false;
+    } on Exception {
+      errorMessage = 'Could not save the login session securely.';
+      return false;
     } finally {
       isSubmitting = false;
       notifyListeners();

@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import '../models/login_credentials.dart';
 import '../models/signup_account_credentials.dart';
 import '../models/signup_details.dart';
-import '../services/mock_auth_service.dart';
+import '../services/careloop_auth_service.dart';
 
 /// Coordinates credentials validation and account creation for sign-up step 2.
 class SignUp2Controller extends ChangeNotifier {
-  SignUp2Controller({required this.details, MockAuthService? authService})
-    : _authService = authService ?? MockAuthService();
+  SignUp2Controller({required this.details, CareLoopAuthService? authService})
+    : _authService = authService ?? CareLoopAuthService.instance;
 
   final SignUpDetails details;
-  final MockAuthService _authService;
+  final CareLoopAuthService _authService;
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -19,6 +19,7 @@ class SignUp2Controller extends ChangeNotifier {
   bool obscurePassword = true;
   bool obscureConfirmPassword = true;
   bool isSubmitting = false;
+  String? errorMessage;
 
   String? validateConfirmation(String? value) =>
       SignUpAccountValidation.confirmPassword(value, passwordController.text);
@@ -39,15 +40,23 @@ class SignUp2Controller extends ChangeNotifier {
     }
 
     isSubmitting = true;
+    errorMessage = null;
     notifyListeners();
     try {
-      return await _authService.createAccount(
+      await _authService.register(
         details: details,
         credentials: LoginCredentials(
           email: emailController.text.trim(),
           password: passwordController.text,
         ),
       );
+      return true;
+    } on AuthApiException catch (error) {
+      errorMessage = error.message;
+      return false;
+    } on Exception {
+      errorMessage = 'Could not save the login session securely.';
+      return false;
     } finally {
       isSubmitting = false;
       notifyListeners();

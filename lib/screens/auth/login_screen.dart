@@ -49,8 +49,11 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Check your email and password, then try again.'),
+      SnackBar(
+        content: Text(
+          _controller.errorMessage ??
+              'Check your email and password, then try again.',
+        ),
       ),
     );
   }

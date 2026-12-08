@@ -56,9 +56,7 @@ class _SignUp2ScreenState extends State<SignUp2Screen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          accepted
-              ? 'Account created successfully in demo mode.'
-              : 'Please check your email and passwords.',
+          _controller.errorMessage ?? 'Please check your email and passwords.',
         ),
       ),
     );

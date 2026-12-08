@@ -1,8 +1,9 @@
-import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../../services/careloop_auth_service.dart';
+import '../patients/patient_list_screen.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/decorative_glow.dart';
 import '../../widgets/orbiting_care_loop_logo.dart';
@@ -18,24 +19,23 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  // Stores the timer used to wait a short time before switching to onboarding.
-  Timer? _navigationTimer;
+  bool _navigating = false;
 
   @override
   void initState() {
     super.initState();
-    // Starts a 2-second delay so the splash screen remains visible before navigation.
-    _navigationTimer = Timer(const Duration(seconds: 2), _openOnboarding);
+    _restoreSession();
   }
 
-  // Navigates from the splash screen to the onboarding screen after the delay ends.
-  void _openOnboarding() {
-    if (!mounted) return;
+  Future<void> _restoreSession() async {
+    await Future<void>.delayed(const Duration(seconds: 2));
+    final user = await CareLoopAuthService.instance.restoreSession();
+    if (!mounted || _navigating) return;
+    _navigating = true;
     Navigator.of(context).pushReplacement<void, void>(
       PageRouteBuilder<void>(
         pageBuilder: (context, animation, secondaryAnimation) =>
-            const OnboardingScreen(),
-        // Avoid showing both screens together during a web route fade.
+            user == null ? const OnboardingScreen() : const PatientListPage(),
         transitionDuration: Duration.zero,
         reverseTransitionDuration: Duration.zero,
       ),
@@ -44,8 +44,6 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void dispose() {
-    // Cancels the delayed navigation if the screen is removed before it fires.
-    _navigationTimer?.cancel();
     super.dispose();
   }
 
